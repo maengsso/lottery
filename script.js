@@ -43,19 +43,7 @@ const ART = {
       </g>
     </svg>`,
   lose: `
-    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <linearGradient id="loseG" x1="28" y1="12" x2="72" y2="90" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#ffffff" stop-opacity="0.9"/>
-          <stop offset="0.55" stop-color="#eceef5" stop-opacity="0.8"/>
-          <stop offset="1" stop-color="#b9bed2" stop-opacity="0.9"/>
-        </linearGradient>
-      </defs>
-      <path d="M50 16c14 16 22 27 22 39a22 22 0 1 1-44 0c0-12 8-23 22-39Z"
-        fill="url(#loseG)" stroke="#ffffff" stroke-opacity="0.85" stroke-width="3"/>
-      <path d="M42 58c0 7 4 12 10 13" stroke="#8e94ad" stroke-width="4" stroke-linecap="round" fill="none"/>
-      <ellipse cx="40" cy="40" rx="6" ry="9" fill="#ffffff" fill-opacity="0.55"/>
-    </svg>`,
+    <img class="dialog__photo" src="cards/dialog-unlucky.jpg" alt="우는 고양이" />`,
 };
 
 const COVER_COUNT = 4; // 받은 뒷면 디자인 수
