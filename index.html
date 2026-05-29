@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>제비뽑기</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard-dynamic-subset.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/subsets/Paperlogy-dynamic-subset.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <!-- 설정 화면 -->
+      <section id="setup" class="setup">
+        <h1 class="setup__title">제비뽑기</h1>
+        <p class="setup__desc">총 개수와 당첨 개수를 정하면 카드가 깔려요.<br />카드를 눌러 한 장씩 뒤집어 보세요.</p>
+
+        <div class="setup__fields">
+          <label class="field">
+            <span class="field__label">총 개수</span>
+            <input id="totalInput" class="field__input" type="number" min="1" max="100" value="12" inputmode="numeric" />
+          </label>
+          <label class="field">
+            <span class="field__label">당첨 개수</span>
+            <input id="winInput" class="field__input" type="number" min="0" max="100" value="3" inputmode="numeric" />
+          </label>
+        </div>
+
+        <p id="setupError" class="setup__error" hidden></p>
+        <button id="createBtn" class="btn btn--primary">제비뽑기 만들기</button>
+      </section>
+
+      <!-- 보드 화면 -->
+      <section id="board" class="board" hidden>
+        <header class="board__bar">
+          <div class="board__status">
+            <span id="statusOpened" class="board__count">0</span>
+            <span class="board__sep">/</span>
+            <span id="statusTotal" class="board__count">0</span>
+            <span class="board__label">장 오픈</span>
+            <span class="board__win">남은 당첨 <b id="statusWin">0</b></span>
+          </div>
+          <button id="resetBtn" class="btn btn--ghost">다시하기</button>
+        </header>
+        <div id="cardGrid" class="grid" aria-label="제비 카드"></div>
+      </section>
+    </main>
+
+    <!-- 다시하기 확인 다이얼로그 -->
+    <dialog id="confirmDialog" class="dialog">
+      <div class="dialog__inner">
+        <p class="dialog__text">정말 다시하시겠습니까?</p>
+        <p class="dialog__sub">다시하면 현재 상태는 초기화됩니다.</p>
+        <div class="dialog__actions">
+          <button id="confirmCancel" class="btn btn--ghost dialog__btn">취소</button>
+          <button id="confirmReset" class="btn btn--primary dialog__btn">다시하기</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- 결과 다이얼로그 -->
+    <dialog id="resultDialog" class="dialog">
+      <div class="dialog__inner">
+        <div id="dialogParticles" class="particles" aria-hidden="true"></div>
+        <div id="dialogArt" class="dialog__art"></div>
+        <p id="dialogText" class="dialog__text"></p>
+        <button id="dialogClose" class="btn btn--primary dialog__btn">확인</button>
+      </div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>

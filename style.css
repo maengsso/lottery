@@ -1,0 +1,444 @@
+:root {
+  --blue: #7b9cf5;
+  --periwinkle: #a8b5f0;
+  --ink: #2b3356;
+  --ink-soft: #5b6489;
+  --white: #ffffff;
+  --text-light: #eef1fb;
+  --text-light-soft: #a9b2d6;
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --radius-card: 16px;
+  --radius-lg: 28px;
+  --shadow-soft: 0 18px 40px -18px rgba(70, 90, 170, 0.45);
+  --shadow-card: 0 14px 30px -12px rgba(60, 80, 160, 0.4);
+  --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Paperlogy", var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: #171e3d;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 72px) clamp(18px, 4vw, 40px) 80px;
+}
+
+/* ---------- 설정 화면 ---------- */
+.setup {
+  max-width: 460px;
+  margin: clamp(20px, 6vh, 64px) auto 0;
+  padding: clamp(28px, 5vw, 44px);
+  text-align: center;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.setup__eyebrow {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--text-light-soft);
+}
+
+.setup__title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 8vw, 46px);
+  letter-spacing: 0.04em;
+  color: var(--text-light);
+}
+
+.setup__desc {
+  margin: 0 0 28px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--text-light-soft);
+}
+
+.setup__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.field__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-light-soft);
+  padding-left: 4px;
+}
+
+.field__input {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-light);
+  text-align: center;
+  padding: 14px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.field__input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(123, 156, 245, 0.18);
+}
+
+.setup__error {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #e0506b;
+}
+
+/* ---------- 버튼 ---------- */
+.btn {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 22px;
+  transition: transform 0.14s ease, box-shadow 0.18s, background 0.18s;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.btn--primary {
+  width: 100%;
+  color: var(--white);
+  background: linear-gradient(135deg, #7b9cf5 0%, #6f86ef 100%);
+}
+
+.btn--primary:hover {
+  background: linear-gradient(135deg, #88a6f7 0%, #7b91f2 100%);
+}
+
+.btn--ghost {
+  padding: 10px 18px;
+  color: var(--text-light);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ---------- 보드 ---------- */
+.board__bar {
+  position: sticky;
+  top: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding: 14px 18px;
+  background: rgba(46, 53, 80, 0.9);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-soft);
+  transition: margin 0.25s ease;
+}
+
+/* 스크롤 시작 시 양옆으로 살짝 넓어짐 */
+.board__bar.is-stuck {
+  margin-left: -16px;
+  margin-right: -16px;
+}
+
+.board__status {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 14px;
+  color: var(--text-light-soft);
+  flex-wrap: wrap;
+}
+
+.board__count {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+.board__sep {
+  color: var(--text-light-soft);
+}
+
+.board__win {
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 13.5px;
+}
+
+.board__win b {
+  color: #aebdff;
+  font-size: 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: clamp(12px, 2.2vw, 20px);
+}
+
+/* ---------- 카드 (3D flip) ---------- */
+.card {
+  appearance: none;
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  aspect-ratio: 3 / 4;
+  perspective: 1000px;
+  border-radius: var(--radius-card);
+}
+
+.card:disabled {
+  cursor: default;
+}
+
+.card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0.15, 0.2, 1);
+  transform-style: preserve-3d;
+  border-radius: var(--radius-card);
+}
+
+.card.is-flipped .card__inner {
+  transform: rotateY(180deg);
+}
+
+.card:not(:disabled):hover .card__inner {
+  transform: translateY(-4px);
+}
+
+.card.is-flipped:hover .card__inner {
+  transform: rotateY(180deg);
+}
+
+.card__face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* 뒷면(엎어진 상태) — 받은 4종 이미지, 없으면 그라데이션 */
+.card__cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card__cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card__cover[data-variant="1"] {
+  background: linear-gradient(160deg, #9fb4f7 0%, #c3cdfb 100%);
+}
+.card__cover[data-variant="2"] {
+  background: linear-gradient(160deg, #8fa9f6 0%, #b6c2f8 100%);
+}
+.card__cover[data-variant="3"] {
+  background: linear-gradient(160deg, #aeb9f3 0%, #cdd5fb 100%);
+}
+.card__cover[data-variant="4"] {
+  background: linear-gradient(160deg, #94a8f0 5%, #c8b9f2 100%);
+}
+
+/* 앞면(당첨/꽝) — 이미지로 표시 */
+.card__result {
+  transform: rotateY(180deg);
+  background: #4b5a7c;
+}
+
+.card__result-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- 다이얼로그 ---------- */
+.dialog {
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 0;
+  width: min(360px, 88vw);
+  color: var(--ink);
+  background: #ffffff;
+  box-shadow: 0 30px 70px -20px rgba(8, 12, 35, 0.55);
+}
+
+.dialog::backdrop {
+  background: rgba(40, 50, 110, 0.32);
+  backdrop-filter: blur(3px);
+}
+
+.dialog[open] .dialog__inner {
+  animation: pop 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.dialog__inner {
+  position: relative;
+  padding: 34px 28px 28px;
+  text-align: center;
+}
+
+/* ---------- 당첨 파티클 ---------- */
+.particles {
+  position: absolute;
+  top: 98px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti-burst 0.95s cubic-bezier(0.15, 0.6, 0.4, 1) forwards;
+}
+
+@keyframes confetti-burst {
+  0% {
+    transform: translate(0, 0) scale(0.4) rotate(0deg);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+.dialog__art {
+  width: 128px;
+  height: 128px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog__art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.dialog__text {
+  margin: 0 0 24px;
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.dialog__btn {
+  width: 100%;
+}
+
+.dialog__sub {
+  margin: -16px 0 24px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.dialog__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.dialog__actions .dialog__btn {
+  flex: 1;
+}
+
+.dialog .btn--ghost {
+  color: var(--ink);
+  background: rgba(123, 156, 245, 0.12);
+  border: 1px solid rgba(123, 156, 245, 0.3);
+}
+
+.dialog .btn--ghost:hover {
+  background: rgba(123, 156, 245, 0.2);
+}
+
+@media (max-width: 420px) {
+  .setup__fields {
+    grid-template-columns: 1fr;
+  }
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  }
+}
